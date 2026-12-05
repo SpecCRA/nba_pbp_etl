@@ -1,0 +1,11 @@
+# Run parameters for a one-time load. Read by both:
+#   uv run python -m nba_pbp_loading.schedule   (download and store season schedules, run once first)
+#   uv run python -m nba_pbp_loading            (load play-by-play for the scheduled games, then validate)
+#
+# seasons       (required) List of seasons, formatted "YYYY-YY", e.g. ["2022-23", "2023-24", "2024-25"].
+# season_types  (optional) Any of "Regular Season", "Playoffs". Default: both.
+# start_date    (optional) TOML date, e.g. 2023-01-01. Keeps only games on or after this date.
+# end_date      (optional) TOML date. Keeps only games on or before this date.
+#               Each date must fall within one of the chosen seasons (Oct 1 to Jun 30),
+#               and start_date must not be after end_date.
+# overwrite     (optional) true re-downloads schedules and games that are already stored. Default: false.

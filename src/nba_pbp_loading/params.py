@@ -22,8 +22,8 @@ from typing import Annotated
 
 from pydantic import AfterValidator, BaseModel, Field
 
-_SEASON_RE = re.compile(r'\d{4}-\d{2}')
-_GAME_ID_RE = re.compile(r'\d{10}')
+_SEASON_RE = re.compile(r"\d{4}-\d{2}")
+_GAME_ID_RE = re.compile(r"\d{10}")
 
 
 def check_season(season: str) -> str:  # step 1
@@ -40,7 +40,7 @@ def check_season(season: str) -> str:  # step 1
 
 def check_game_id(game_id: str) -> str:
     if not _GAME_ID_RE.fullmatch(game_id):
-        raise ValueError(f'game_id must be 10 digits, got {game_id!r}')
+        raise ValueError(f"game_id must be 10 digits, got {game_id!r}")
     return game_id
 
 
